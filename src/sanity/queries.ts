@@ -28,6 +28,7 @@ export type Project = ProjectSummary & {
 
 export type ArchiveEntry = {
   _id: string;
+  section?: string;
   project: string;
   credit?: string;
   year?: string;
@@ -94,7 +95,7 @@ export async function getArchive(): Promise<ArchiveEntry[]> {
   cacheTag("sanity");
   cacheLife("max");
   return safeFetch(
-    `*[_type == "archiveEntry"] | order(coalesce(order, 9999) asc, year desc, _createdAt desc){_id, project, credit, year, director, link}`,
+    `*[_type == "archiveEntry"] | order(coalesce(order, 9999) asc, year desc, _createdAt desc){_id, section, project, credit, year, director, link}`,
     {},
     [],
   );
