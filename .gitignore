@@ -42,3 +42,9 @@ next-env.d.ts
 
 # local reference material (do not commit)
 /For Claude/
+
+# extras from remote template
+.cache
+.eslintcache
+.swc
+.turbo
