@@ -18,11 +18,13 @@ export type ProjectSummary = {
   year?: string;
   client?: string;
   coverImage?: SanityImage;
+  description?: string;
+  /** First gallery image, falling back to the cover. */
+  heroImage?: SanityImage;
 };
 
 export type Project = ProjectSummary & {
   role?: string;
-  description?: string;
   gallery?: SanityImage[];
 };
 
@@ -41,6 +43,7 @@ export type SiteSettings = {
   jobTitle?: string;
   email?: string;
   instagram?: string;
+  profileImage?: SanityImage;
 };
 
 export type About = {
@@ -72,7 +75,7 @@ export async function getProjects(): Promise<ProjectSummary[]> {
   "use cache";
   cacheTag("sanity");
   cacheLife("max");
-  return safeFetch(`*[_type == "project"] | ${ORDER} {${SUMMARY}}`, {}, []);
+  return safeFetch(`*[_type == "project"] | ${ORDER} {${SUMMARY}, description, "heroImage": coalesce(gallery[0], coverImage)}`, {}, []);
 }
 
 /** The project chosen as "Hero project" in Site Settings; falls back to the first project. */

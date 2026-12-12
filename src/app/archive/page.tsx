@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArchiveNav } from "@/components/ArchiveNav";
 import { getArchive, type ArchiveEntry } from "@/sanity/queries";
 
 export const metadata: Metadata = { title: "Archive" };
@@ -12,15 +13,24 @@ function groupBySection(entries: ArchiveEntry[]) {
   return [...groups.entries()];
 }
 
+function sectionId(section: string, i: number) {
+  const slug = section.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `section-${slug || i}`;
+}
+
 export default async function ArchivePage() {
   const entries = await getArchive();
   if (!entries.length) {
     return <p className="px-5 py-10 text-sm text-neutral-500 md:px-10">No entries yet.</p>;
   }
+  const groups = groupBySection(entries);
+  const navItems = groups.flatMap(([section], i) => (section ? [{ id: sectionId(section, i), label: section }] : []));
   return (
-    <div className="space-y-12 px-5 pb-20 md:px-10">
-      {groupBySection(entries).map(([section, rows]) => (
-        <section key={section}>
+    <div className="px-5 pb-20 md:px-10">
+      {navItems.length > 1 && <ArchiveNav items={navItems} />}
+      <div className="space-y-12">
+      {groups.map(([section, rows], i) => (
+        <section key={section} id={sectionId(section, i)} className="scroll-mt-16">
           {section && <h2 className="mb-2 font-display text-xl">{section}</h2>}
           <table className="w-full max-w-5xl text-left text-sm">
             <thead className="hidden text-neutral-500 md:table-header-group">
@@ -52,6 +62,7 @@ export default async function ArchivePage() {
           </table>
         </section>
       ))}
+      </div>
     </div>
   );
 }

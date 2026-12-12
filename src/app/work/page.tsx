@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
-import { ProjectGrid } from "@/components/ProjectGrid";
-import { getProjects } from "@/sanity/queries";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Work" };
-
-export default async function WorkPage() {
-  return <ProjectGrid projects={await getProjects()} />;
+// The work list now lives on the home page.
+export default function WorkPage() {
+  redirect("/#work");
 }
